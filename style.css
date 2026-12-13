@@ -185,3 +185,11 @@ nav a[aria-current="page"]{text-decoration:underline;text-underline-offset:5px}
 /* Portraits retain the original color and square framing. */
 .portrait,.about-portrait{aspect-ratio:1/1}
 .portrait img,.about-portrait img{object-fit:cover;object-position:center;filter:none}
+
+/* Keep header and hero aligned after removing the decorative labels. */
+.header{display:flex;justify-content:space-between;align-items:center}
+.header nav{margin-left:auto}
+@media(min-width:481px){.intro>.intro-copy{grid-column:1;grid-row:1;min-width:0}.intro>.portrait{grid-column:2;grid-row:1}}
+@media(min-width:1001px){.intro{grid-template-columns:minmax(0,1fr) 220px}}
+@media(min-width:761px) and (max-width:1000px){.intro{grid-template-columns:minmax(0,1fr) 180px}}
+@media(max-width:345px){.header nav{margin-left:0}}

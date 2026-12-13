@@ -54,9 +54,10 @@ jobs:
                     actualWidth: document.documentElement.scrollWidth,
                     headings: document.querySelectorAll('h1').length,
                     brokenAnchors: Array.from(document.querySelectorAll('a[href^="#"]')).filter(a => !document.getElementById(a.hash.slice(1))).map(a => a.hash),
-                    cssLoaded: Array.from(document.styleSheets).some(s => s.href && s.href.endsWith('/style.css'))
+                    heroNarrow: innerWidth > 760 && !!document.querySelector('.intro-copy') && document.querySelector('.intro-copy').getBoundingClientRect().width < document.querySelector('.intro').getBoundingClientRect().width * 0.5,
+                    cssLoaded: Array.from(document.styleSheets).some(s => s.href && new URL(s.href).pathname.endsWith('/style.css'))
                   }));
-                  if (check.overflow || check.headings !== 1 || check.brokenAnchors.length || !check.cssLoaded) failures.push(route + ': ' + JSON.stringify(check));
+                  if (check.heroNarrow || check.overflow || check.headings !== 1 || check.brokenAnchors.length || !check.cssLoaded) failures.push(route + ': ' + JSON.stringify(check));
                   else console.log('PASS ' + route);
                 }
                 await page.close();
