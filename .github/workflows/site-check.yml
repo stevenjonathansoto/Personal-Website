@@ -39,7 +39,7 @@ jobs:
             const browser = await chromium.launch({headless:true});
             const failures = [];
             const base = 'http://127.0.0.1:8765/';
-            const pages = ['index.html','work.html','about.html','ai-for-good.html','half-baked.html','puente.html','offerbound.html','cbs-energy-library.html'];
+            const pages = ['index.html','project-portfolio.html','about.html','ai-for-good.html','half-baked.html','puente.html','offerbound.html','cbs-energy-library.html'];
             try {
               for (const width of [320,375,768,1024,1440]) {
                 const page = await browser.newPage({viewport:{width,height:900}});
