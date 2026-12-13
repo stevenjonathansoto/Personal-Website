@@ -7,6 +7,11 @@ on:
       - '*.html'
       - 'style.css'
       - 'favicon.svg'
+      - '*.jpg'
+      - '*.png'
+      - 'robots.txt'
+      - 'sitemap.xml'
+      - 'tests/**'
       - '.github/workflows/site-check.yml'
 permissions:
   contents: read
@@ -15,7 +20,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -33,6 +38,7 @@ jobs:
           python3 -m http.server 8765 --bind 127.0.0.1 --directory "$GITHUB_WORKSPACE" > /tmp/site-http.log 2>&1 &
           server_pid=$!
           trap 'kill "$server_pid" || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/index.html >/dev/null && break; sleep 1; done
           cat > site-check.cjs <<'JS'
           const { chromium } = require('playwright');
           (async () => {
@@ -53,15 +59,39 @@ jobs:
                     overflow: document.documentElement.scrollWidth > innerWidth + 1,
                     actualWidth: document.documentElement.scrollWidth,
                     headings: document.querySelectorAll('h1').length,
+                    badImages: Array.from(document.images).filter(i => !i.complete || i.naturalWidth === 0).map(i => i.src),
+                    canonical: !!document.querySelector('link[rel="canonical"]'),
+                    description: !!document.querySelector('meta[name="description"]')?.content,
+                    social: !!document.querySelector('meta[property="og:image"]')?.content,
                     brokenAnchors: Array.from(document.querySelectorAll('a[href^="#"]')).filter(a => !document.getElementById(a.hash.slice(1))).map(a => a.hash),
                     heroNarrow: innerWidth > 760 && !!document.querySelector('.intro-copy') && document.querySelector('.intro-copy').getBoundingClientRect().width < document.querySelector('.intro').getBoundingClientRect().width * 0.5,
                     cssLoaded: Array.from(document.styleSheets).some(s => s.href && new URL(s.href).pathname.endsWith('/style.css'))
                   }));
-                  if (check.heroNarrow || check.overflow || check.headings !== 1 || check.brokenAnchors.length || !check.cssLoaded) failures.push(route + ': ' + JSON.stringify(check));
+                  if (check.heroNarrow || check.overflow || check.headings !== 1 || check.brokenAnchors.length || !check.cssLoaded || check.badImages.length || !check.canonical || !check.description || !check.social) failures.push(route + ': ' + JSON.stringify(check));
                   else console.log('PASS ' + route);
+                  if (width === 1440) {
+                    const links = await page.locator('a[href]').evaluateAll(as => [...new Set(as.map(a => a.href))]);
+                    for (const link of links.filter(x => x.startsWith(base))) {
+                      const url = new URL(link), hash = decodeURIComponent(url.hash.slice(1));
+                      url.hash = '';
+                      const resp = await page.request.get(url.toString());
+                      if (!resp.ok()) failures.push(route + ': broken link ' + link);
+                      else if (hash && url.pathname.endsWith('.html')) {
+                        const html = await resp.text();
+                        if (!html.includes('id="' + hash + '"')) failures.push(route + ': broken target ' + link);
+                      }
+                    }
+                  }
                 }
                 await page.close();
               }
+              const page = await browser.newPage();
+              await page.goto(base + 'work.html');
+              await page.waitForURL('**/project-portfolio.html');
+              for (const file of ['robots.txt','sitemap.xml']) {
+                if (!(await page.request.get(base + file)).ok()) failures.push('Missing ' + file);
+              }
+              await page.close();
             } finally { await browser.close(); }
             if(failures.length) throw new Error(failures.join('\n'));
             console.log('45 page/viewport checks passed.');
