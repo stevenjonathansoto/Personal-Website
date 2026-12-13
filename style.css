@@ -53,3 +53,35 @@ nav a[aria-current="page"]{text-decoration:underline;text-underline-offset:5px}
 .background-row>span{font:10px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--muted);white-space:nowrap;padding-top:2px}
 @media(max-width:760px){.about-intro{grid-template-columns:minmax(0,1fr) 160px;gap:22px;padding:35px 0 40px}.about-background{grid-template-columns:1fr;gap:30px}.about-story h1{font-size:44px;margin-bottom:20px}.about-story p{font-size:15px}.about-story .about-lead{font-size:21px}.about-portrait{max-width:160px}.background-section h2{font-size:25px}}
 @media(max-width:480px){.about-intro{grid-template-columns:1fr;gap:20px;padding:25px 0 35px}.about-portrait{justify-self:start;max-width:150px}.about-story h1{font-size:42px}.background-row{gap:8px}.background-row h3{font-size:15px}.background-row p{font-size:13px}.background-row>span{font-size:10px}.about-background{gap:28px}}
+
+
+/* Shared case-study layout — also used by subsequent portfolio pages. */
+.nav-active{text-decoration:underline;text-underline-offset:5px}
+.case-back{display:inline-block;color:var(--muted);font-size:13px;margin-top:34px;padding:8px 0}
+.case-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,38%);gap:clamp(32px,6vw,84px);align-items:center;padding:34px 0 54px}
+.case-heading{min-width:0}
+.case-heading .category{margin-bottom:14px}
+.case-heading h1{font-size:clamp(46px,7vw,90px);font-weight:650;line-height:1.04;letter-spacing:-.065em;margin-bottom:20px;overflow-wrap:break-word}
+.case-lead{font-size:clamp(20px,2.4vw,28px);line-height:1.4;letter-spacing:-.03em;max-width:650px}
+.case-art{min-height:245px;aspect-ratio:4/3;padding:26px}
+.case-art .art-title{font-size:clamp(50px,6vw,88px)}
+.case-art .art-caption{font-size:10px;bottom:20px;left:26px}
+.case-section{display:grid;grid-template-columns:minmax(0,25%) minmax(0,1fr);gap:clamp(20px,5vw,64px);padding:30px 0 38px;border-top:1px solid var(--ink)}
+.case-section>h2{font-size:27px;line-height:1.2;letter-spacing:-.045em;font-weight:650}
+.case-prose{max-width:720px}
+.case-prose p,.event p:not(.category){font-size:16px;line-height:1.7;color:var(--muted)}
+.case-prose p+p{margin-top:15px}
+.theme-list{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:24px 0 0}
+.theme-list li{border:1px solid var(--line);padding:6px 10px;font-size:12px;line-height:1.5;color:var(--ink)}
+.event-list{min-width:0;max-width:760px}
+.event{padding:0 0 24px}
+.event+.event{border-top:1px solid var(--line);padding-top:25px}
+.event:last-child{padding-bottom:0}
+.event h3{font-size:clamp(23px,3vw,32px);line-height:1.2;letter-spacing:-.04em;font-weight:650;margin:9px 0 10px}
+.event-tools{padding-left:20px;margin:13px 0 0;color:var(--muted);font-size:15px;line-height:1.65}
+.event-tools li{padding:3px 0}
+.event-tools li::marker{color:var(--accent)}
+.planned-dot{display:inline-block;width:7px;height:7px;border:1px solid var(--muted);border-radius:50%;margin-right:4px}
+.case-end{border-top:1px solid var(--line);padding:23px 0 12px}
+@media(max-width:760px){.case-back{margin-top:15px}.case-hero{gap:20px;grid-template-columns:minmax(0,1fr) minmax(150px,35%);padding:24px 0 36px}.case-art{min-height:185px;padding:14px}.case-art .art-title{font-size:48px}.case-art .art-caption{font-size:8px;left:14px;bottom:12px}.case-section{grid-template-columns:1fr;gap:16px;padding:24px 0 30px}.case-section>h2{font-size:25px}}
+@media(max-width:480px){.case-hero{grid-template-columns:1fr;gap:22px}.case-heading h1{font-size:48px;margin-bottom:13px}.case-lead{font-size:21px}.case-art{aspect-ratio:16/9;min-height:170px;padding:22px}.case-art .art-title{font-size:58px}.case-art .art-caption{left:22px}.case-prose p,.event p:not(.category){font-size:15px}.event-tools{font-size:14px}}
