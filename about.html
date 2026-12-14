@@ -42,6 +42,15 @@
 
 .about-technology{border-top:1px solid var(--ink);padding:18px 0 20px;scroll-margin-top:20px}.about-technology h2{font-size:27px;letter-spacing:-.045em;line-height:1.2}.technology-groups{display:grid;gap:10px;margin:16px 0 14px}.technology-groups>div{display:grid;grid-template-columns:190px minmax(0,1fr);align-items:baseline;gap:12px}.technology-groups h3{font-size:13px;font-weight:600;line-height:1.4}.technology-groups .demo-stack{margin:0;gap:5px}.technology-tiles span{font-size:12px;padding:3px 7px;line-height:1.4}.about-technology .primary{font-size:12px}.about-background{padding-bottom:30px}@media(max-width:650px){.technology-groups>div{grid-template-columns:1fr;gap:5px}.technology-groups{gap:12px}.about-technology h2{font-size:25px}}
 
+/* Phone-only portrait alignment, consistent with the homepage. */
+@media(max-width:480px){
+.about-intro{padding:24px 0 30px}
+.about-story h1{font-size:clamp(35px,9.8vw,42px);margin-bottom:18px}
+.about-portrait{float:right;width:128px;max-width:128px;margin:2px 0 14px 17px}
+.about-story .about-lead{font-size:17px;line-height:1.43;letter-spacing:-.025em;margin-top:0;min-height:144px}
+.about-story .about-lead+p{clear:both}
+}
+@media(max-width:345px){.about-portrait{width:108px;max-width:108px;margin-left:12px}.about-story .about-lead{font-size:16px;min-height:122px}}
 </style>
 </head>
 <body id="top" class="about-page">
