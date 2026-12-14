@@ -68,15 +68,7 @@
 @media(max-width:760px){.home-page .shell{width:calc(100% - 36px)}.home-page nav{gap:13px;font-size:12px}.home-page .intro{grid-template-columns:minmax(0,1fr) 120px;gap:18px;padding:32px 0}.home-page .intro h1{font-size:42px}.home-page .bio{font-size:20px}.intro-additional{min-height:20px}.home-feature .feature{grid-template-columns:1fr;gap:16px}.home-feature .feature-art{min-height:170px}.home-feature h3{font-size:30px}.home-page .section-head h2{font-size:27px}.home-selected{grid-template-columns:1fr}}
 @media(max-width:480px){.home-page .header{flex-wrap:wrap;gap:12px}.home-page .header nav{margin-left:0}.home-page .intro{grid-template-columns:minmax(0,1fr) 92px}.home-page .portrait{width:92px}.home-page .bio{margin-top:0}.intro-additional{grid-column:1/-1;grid-row:3;margin-top:0}.home-selected .project{grid-template-columns:110px minmax(0,1fr);gap:13px}.home-selected h3{font-size:21px}.home-selected .wave{transform:scale(.72)}.home-selected .bubbles{transform:scale(.74)}.home-page .section-head{gap:8px}.home-page .section-head .text-link{font-size:12px}}
 @media(max-width:345px){.home-selected .project{grid-template-columns:92px minmax(0,1fr)}.home-page .intro h1{font-size:38px}}
-/* Mobile: portrait has its own intentional place in the reading order. */
-@media(max-width:480px){
-.home-page .intro{grid-template-columns:minmax(0,1fr);gap:18px;padding:26px 0 34px;align-items:start}
-.home-page .intro h1{grid-column:1;grid-row:1;font-size:clamp(40px,10vw,48px)}
-.home-page .intro>.portrait{grid-column:1;grid-row:2;width:min(100%,220px);max-width:220px;justify-self:start;align-self:start}
-.home-page .intro .bio{grid-column:1;grid-row:3;margin:0}
-.home-page .intro-additional{grid-column:1;grid-row:4;min-height:0;margin:0}
-.home-page .intro-additional:empty{display:none}
-}
+
 </style>
 </head>
 <body id="top" class="home-page">
