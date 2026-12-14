@@ -93,7 +93,7 @@ nav a[aria-current="page"]{text-decoration:underline;text-underline-offset:5px}
 .impact-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:23px;border-top:1px solid var(--line);border-left:1px solid var(--line)}
 .impact-theme{min-height:98px;display:flex;align-items:center;gap:13px;padding:17px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);font-size:15px;font-weight:600;letter-spacing:-.02em}
 .impact-theme svg{width:26px;height:26px;flex-shrink:0}.impact-theme .accent{stroke:var(--accent)}
-.impact-theme:last-child{grid-column:span 2}
+.impact-theme:last-child:nth-child(odd){grid-column:span 2}
 .initiative-events{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:24px}
 .initiative-events .event{min-width:0;padding:0;border:0}
 .initiative-events .event+.event{border:0;padding:0}
@@ -210,3 +210,8 @@ nav a[aria-current="page"]{text-decoration:underline;text-underline-offset:5px}
 
 /* An odd number of cards promotes the first featured project, without JavaScript. */
 @media(min-width:761px){.projects > .feature:first-child:nth-last-child(odd){grid-column:1/-1;grid-template-columns:minmax(0,37%) minmax(0,1fr)}.projects > .feature:first-child:nth-last-child(odd) .feature-copy{padding-left:28px;justify-content:center}.projects > .feature:first-child:nth-last-child(odd) .feature-copy .text-link{margin-top:8px}.projects > .feature:first-child:nth-last-child(odd) .feature-art{min-height:180px}}
+
+/* Initiative hero: let the narrative lead until authentic event photography is available. */
+.initiative-page .case-hero{grid-template-columns:minmax(0,1fr)}
+.initiative-page .case-heading{max-width:850px}
+.initiative-page .case-lead{max-width:720px}
