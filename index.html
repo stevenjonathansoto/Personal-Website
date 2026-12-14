@@ -69,6 +69,21 @@
 @media(max-width:480px){.home-page .header{flex-wrap:wrap;gap:12px}.home-page .header nav{margin-left:0}.home-page .intro{grid-template-columns:minmax(0,1fr) 92px}.home-page .portrait{width:92px}.home-page .bio{margin-top:0}.intro-additional{grid-column:1/-1;grid-row:3;margin-top:0}.home-selected .project{grid-template-columns:110px minmax(0,1fr);gap:13px}.home-selected h3{font-size:21px}.home-selected .wave{transform:scale(.72)}.home-selected .bubbles{transform:scale(.74)}.home-page .section-head{gap:8px}.home-page .section-head .text-link{font-size:12px}}
 @media(max-width:345px){.home-selected .project{grid-template-columns:92px minmax(0,1fr)}.home-page .intro h1{font-size:38px}}
 
+/* Approved compact phone layout. Desktop and tablet remain unchanged. */
+@media(max-width:480px){
+.home-page .header{padding:20px 0;gap:10px}
+.home-page .wordmark{font-size:18px}
+.home-page nav{gap:12px}
+.home-page .intro{grid-template-columns:minmax(0,1fr) 128px;align-items:start;gap:15px 17px;padding:24px 0 25px}
+.home-page .intro-copy{display:contents}
+.home-page .intro h1{grid-column:1/-1;grid-row:1;font-size:clamp(35px,9.8vw,42px);white-space:nowrap}
+.home-page .intro .bio{grid-column:1;grid-row:2;margin:0;font-size:17px;line-height:1.43;letter-spacing:-.025em}
+.home-page .intro>.portrait{grid-column:2;grid-row:2;width:128px;max-width:100%;margin:2px 0 0;align-self:start;aspect-ratio:1}
+.home-page .intro-additional:empty{display:none}
+.home-page .section-head{padding:17px 0 20px}
+.home-page .section-head h2{font-size:26px}
+}
+@media(max-width:345px){.home-page .intro{grid-template-columns:minmax(0,1fr) 108px;gap:12px}.home-page .intro>.portrait{width:108px}.home-page .intro .bio{font-size:16px}.home-page .intro h1{font-size:35px}}
 </style>
 </head>
 <body id="top" class="home-page">
