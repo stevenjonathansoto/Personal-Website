@@ -207,3 +207,6 @@ nav a[aria-current="page"]{text-decoration:underline;text-underline-offset:5px}
 /* Tablet case studies: prevent the artwork's intrinsic aspect ratio from widening its grid track. */
 .case-art{width:100%;min-width:0}
 @media(min-width:761px) and (max-width:900px){.case-hero{grid-template-columns:minmax(0,1fr) minmax(0,36%);gap:24px}.case-art{min-height:0;padding:16px}.case-art .art-title{font-size:clamp(44px,6vw,56px)}}
+
+/* An odd number of cards promotes the first featured project, without JavaScript. */
+@media(min-width:761px){.projects > .feature:first-child:nth-last-child(odd){grid-column:1/-1;grid-template-columns:minmax(0,37%) minmax(0,1fr)}.projects > .feature:first-child:nth-last-child(odd) .feature-copy{padding-left:28px;justify-content:center}.projects > .feature:first-child:nth-last-child(odd) .feature-copy .text-link{margin-top:8px}.projects > .feature:first-child:nth-last-child(odd) .feature-art{min-height:180px}}

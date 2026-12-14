@@ -45,7 +45,7 @@ jobs:
             const browser = await chromium.launch({headless:true});
             const failures = [];
             const base = 'http://127.0.0.1:8765/';
-            const pages = ['index.html','project-portfolio.html','about.html','ai-for-good.html','half-baked.html','puente.html','offerbound.html','cbs-energy-library.html','axon.html'];
+            const pages = ['index.html','project-portfolio.html','about.html','ai-for-good.html','half-baked.html','puente.html','offerbound.html','cbs-energy-library.html','axon.html','daily-intake.html'];
             try {
               for (const width of [320,375,768,1024,1440]) {
                 const page = await browser.newPage({viewport:{width,height:900}});
@@ -95,7 +95,7 @@ jobs:
               await page.close();
             } finally { await browser.close(); }
             if(failures.length) throw new Error(failures.join('\n'));
-            console.log('45 page/viewport checks passed.');
+            console.log('50 page/viewport checks passed.');
           })().catch(e => { console.error(e); process.exit(1); });
           JS
           node site-check.cjs
