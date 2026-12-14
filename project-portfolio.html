@@ -31,6 +31,13 @@
 .portfolio-list .project-art .bubbles{transform:scale(1.13)}
 .portfolio-list .project-art .books{transform:none}
 @media(max-width:480px){.portfolio-list .project-art .wave{transform:scale(.72)}.portfolio-list .project-art .bubbles{transform:scale(.74)}.portfolio-list .project-art .books{transform:scale(.78)}}
+/* Let the full-width featured initiative use its available copy area. */
+@media(min-width:761px){
+  .portfolio-list .projects > .feature:first-child:nth-last-child(odd) .feature-copy{justify-content:center;gap:8px}
+  .portfolio-list .feature .feature-copy>p:not(.category){max-width:62ch;font-size:16px;margin-bottom:4px}
+  .portfolio-list .feature h3{font-size:clamp(28px,3vw,36px)}
+  .portfolio-list .projects > .feature:first-child:nth-last-child(odd) .feature-copy .text-link{margin-top:8px}
+}
 </style>
 </head>
 <body id="top" class="portfolio-page">
