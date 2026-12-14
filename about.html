@@ -40,6 +40,7 @@
 .award-groups h4{font-size:11px;font-weight:600;color:var(--ink);margin:0}
 .award-groups p{margin:3px 0 0}
 
+.about-technology{border-top:1px solid var(--ink);padding:22px 0 36px;scroll-margin-top:20px}.about-technology h2{font-size:27px;letter-spacing:-.045em;line-height:1.2}.technology-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px;margin:20px 0 24px}.technology-groups h3{font-size:14px;font-weight:600}.technology-groups .demo-stack{margin-top:10px}.technology-tiles span{font-size:13px;padding:7px 10px}.about-technology .primary{font-size:13px}.technology-jump{display:inline-block;font-size:13px;color:var(--blue);font-weight:600;margin-top:12px}@media(max-width:650px){.technology-groups{grid-template-columns:1fr;gap:16px}}
 </style>
 </head>
 <body id="top" class="about-page">
@@ -57,7 +58,7 @@
       <!-- Personal story: editable draft. -->
       <section class="about-intro" aria-labelledby="about-title">
         <div class="about-story">
-          <h1 id="about-title">About me<span class="heading-dot">.</span></h1>
+          <h1 id="about-title">About me<span class="heading-dot">.</span></h1><a class="technology-jump" href="#technology">Technology ↓</a>
         <figure class="about-portrait">
           <img src="professional%20portrait.jpg" alt="Steven Soto" width="800" height="800" decoding="async">
         </figure>
@@ -73,7 +74,8 @@
       </section>
 
       <!-- Compact background; no confidential employer metrics. -->
-      <div class="about-background">
+      <section class="about-technology" id="technology" aria-labelledby="technology-title"><h2 id="technology-title">Technology</h2><div class="technology-groups"><div><h3>AI models &amp; development</h3><div class="demo-stack technology-tiles"><span>OpenAI</span><span>Anthropic Claude</span><span>Google Gemini</span><span>OpenAI Codex</span><span>Claude Code</span></div></div><div><h3>Voice &amp; conversational AI</h3><div class="demo-stack technology-tiles"><span>ElevenLabs Agents</span><span>OpenAI Text-to-Speech</span></div></div><div><h3>Application development</h3><div class="demo-stack technology-tiles"><span>Next.js</span><span>React</span><span>TypeScript</span><span>JavaScript</span><span>Node.js</span><span>HTML</span><span>CSS</span><span>Python</span><span>Base44</span></div></div><div><h3>Infrastructure &amp; deployment</h3><div class="demo-stack technology-tiles"><span>Supabase</span><span>Vercel</span><span>GitHub</span><span>GitHub Pages</span><span>GitHub Actions</span></div></div></div><a class="primary" href="project-portfolio.html">See what I've built with these technologies <span aria-hidden="true">↗</span></a></section>
+<div class="about-background">
         <section class="background-section" aria-labelledby="career-title">
           <h2 id="career-title">Where I've worked</h2>
           <div class="background-list">
