@@ -71,12 +71,25 @@ jobs:
                   if (check.heroNarrow || check.overflow || check.headings !== 1 || check.brokenAnchors.length || !check.cssLoaded || check.badImages.length || !check.canonical || !check.description || !check.social) failures.push(route + ': ' + JSON.stringify(check));
                   else console.log('PASS ' + route);
                   if (file === 'generate-capital.html') {
-                    const rankBefore = await page.locator('#gen-status').textContent();
-                    await page.locator('#gen-value').evaluate(e=>{e.value='0';e.dispatchEvent(new Event('input',{bubbles:true}));});
-                    const rankAfter = await page.locator('#gen-status').textContent();
-                    if (rankBefore === rankAfter) failures.push(route + ': sandbox ranking did not respond');
+                    const input = async (id,v) => page.locator(id).evaluate((e,v)=>{e.value=String(v);e.dispatchEvent(new Event('input',{bubbles:true}));},v);
+                    const status = () => page.locator('#gen-status').textContent();
+                    const rankBefore = await status();
+                    const assert = (ok,why) => { if (!ok) failures.push(route + ': ' + why); };
+                    assert(rankBefore.includes('ranks 2 of 5') && rankBefore.includes('74.8 / 100'), 'incorrect default ranking or score');
+                    await input('#gen-weight',0);
+                    assert((await status()).includes('ranks 1 of 5') && (await status()).includes('88.0 / 100'), 'value-only calculation failed');
+                    assert(await page.locator('#gen-value-weight').inputValue() === '100', 'value weight not synchronized');
+                    await input('#gen-weight',100);
+                    assert((await status()).includes('ranks 3 of 5') && (await status()).includes('55.0 / 100'), 'effort-only calculation failed');
+                    assert((await page.locator('#gen-rank li').first().textContent()).includes('Riverstone Digital'), 'effort-only ranking failed');
+                    await input('#gen-value-weight',60);
+                    assert(await page.locator('#gen-weight').inputValue() === '40' && (await status()) === rankBefore, 'reverse weight synchronization failed');
+                    await input('#gen-value',0);
+                    assert((await status()).includes('22.0 / 100') && (await status()) !== rankBefore, 'value edit failed');
+                    await input('#gen-effort',100);
+                    assert((await status()).includes('0.0 / 100'), 'effort edit failed');
                     await page.locator('#gen-reset').click();
-                    if ((await page.locator('#gen-status').textContent()) !== rankBefore) failures.push(route + ': sandbox reset failed');
+                    assert((await status()) === rankBefore, 'sandbox reset failed');
                   }
                   if (width === 1440) {
                     const links = await page.locator('a[href]').evaluateAll(as => [...new Set(as.map(a => a.href))]);
