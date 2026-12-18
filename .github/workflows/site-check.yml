@@ -78,12 +78,7 @@ jobs:
                     assert(await selectedTier() === 'gold' && (await axis('#gen-value-out')).includes('87.5') && (await axis('#gen-effort-out')).includes('50.0'), 'incorrect default axes or tier');
                     assert((await page.locator('#gen-rank li[data-tier]').evaluateAll(els=>[...new Set(els.map(e=>e.dataset.tier))])).length === 4, 'all tiers should appear');
                     assert(await page.locator('#gen-points circle[data-account="0"]').getAttribute('data-tier') === 'gold', 'chart tier mismatch');
-                    await input('#gen-effort-cutoff',60);
-                    assert(await selectedTier() === 'platinum' && await page.locator('#gen-points circle[data-account="0"]').getAttribute('data-tier') === 'platinum', 'effort cutoff failed');
-                    assert(await page.locator('#gen-boundaries').getAttribute('d') !== 'M148 12V212M36 112H260', 'boundary did not move');
-                    await input('#gen-value-cutoff',90);
-                    assert(await selectedTier() === 'silver', 'value cutoff failed');
-                    await page.locator('#gen-reset').click();
+                    assert(await page.locator('#gen-boundaries').getAttribute('d') === 'M148 12V212M36 112H260', 'fixed quadrant boundaries incorrect');
                     await input('#gen-relationship',5);
                     assert(await selectedTier() === 'platinum' && (await axis('#gen-effort-out')).includes('25.0'), 'relationship direction failed');
                     await input('#gen-complexity',5);
@@ -92,9 +87,9 @@ jobs:
                     assert((await axis('#gen-value-out')).includes('62.5'), 'criterion edit failed');
                     await input('#gen-finance',1);
                     assert(await selectedTier() === 'bronze' && (await axis('#gen-value-out')).includes('37.5'), 'equal-weight category scoring failed');
-                    assert(await page.locator('#sandbox input[type="range"]').count() === 8, 'unexpected extra controls');
+                    assert(await page.locator('#sandbox input[type="range"]').count() === 6, 'unexpected extra controls');
                     await page.locator('#gen-reset').click();
-                    assert(await selectedTier() === 'gold' && await page.locator('#gen-velocity').inputValue() === '5' && await page.locator('#gen-finance').inputValue() === '5' && await page.locator('#gen-effort-cutoff').inputValue() === '50', 'reset failed');
+                    assert(await selectedTier() === 'gold' && await page.locator('#gen-velocity').inputValue() === '5' && await page.locator('#gen-finance').inputValue() === '5', 'reset failed');
                   }
                   if (width === 1440) {
                     const links = await page.locator('a[href]').evaluateAll(as => [...new Set(as.map(a => a.href))]);
