@@ -90,10 +90,11 @@ jobs:
                     assert(await selectedTier() === 'gold' && (await axis('#gen-effort-out')).includes('50.0'), 'complexity direction failed');
                     await input('#gen-velocity',1);
                     assert((await axis('#gen-value-out')).includes('62.5'), 'criterion edit failed');
-                    await input('#gen-velocity-weight',5);
-                    assert(await selectedTier() === 'bronze' && (await axis('#gen-value-out')).includes('31.3'), 'category weighting failed');
+                    await input('#gen-finance',1);
+                    assert(await selectedTier() === 'bronze' && (await axis('#gen-value-out')).includes('37.5'), 'equal-weight category scoring failed');
+                    assert(await page.locator('#sandbox input[type="range"]').count() === 8, 'unexpected extra controls');
                     await page.locator('#gen-reset').click();
-                    assert(await selectedTier() === 'gold' && await page.locator('#gen-velocity-weight').inputValue() === '1' && await page.locator('#gen-effort-cutoff').inputValue() === '50', 'reset failed');
+                    assert(await selectedTier() === 'gold' && await page.locator('#gen-velocity').inputValue() === '5' && await page.locator('#gen-finance').inputValue() === '5' && await page.locator('#gen-effort-cutoff').inputValue() === '50', 'reset failed');
                   }
                   if (width === 1440) {
                     const links = await page.locator('a[href]').evaluateAll(as => [...new Set(as.map(a => a.href))]);
