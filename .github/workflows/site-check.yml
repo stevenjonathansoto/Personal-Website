@@ -75,21 +75,24 @@ jobs:
                     const status = () => page.locator('#gen-status').textContent();
                     const rankBefore = await status();
                     const assert = (ok,why) => { if (!ok) failures.push(route + ': ' + why); };
-                    assert(rankBefore.includes('ranks 2 of 5') && rankBefore.includes('74.8 / 100'), 'incorrect default ranking or score');
+                    assert(rankBefore.includes('68.8 / 100'), 'incorrect default score');
                     await input('#gen-weight',0);
-                    assert((await status()).includes('ranks 1 of 5') && (await status()).includes('88.0 / 100'), 'value-only calculation failed');
-                    assert(await page.locator('#gen-value-weight').inputValue() === '100', 'value weight not synchronized');
+                    assert((await status()).includes('87.5 / 100'), 'value-only score failed');
+                    assert(await page.locator('#gen-value-weight').inputValue() === '100', 'weights not synchronized');
                     await input('#gen-weight',100);
-                    assert((await status()).includes('ranks 3 of 5') && (await status()).includes('55.0 / 100'), 'effort-only calculation failed');
-                    assert((await page.locator('#gen-rank li').first().textContent()).includes('Riverstone Digital'), 'effort-only ranking failed');
-                    await input('#gen-value-weight',60);
-                    assert(await page.locator('#gen-weight').inputValue() === '40' && (await status()) === rankBefore, 'reverse weight synchronization failed');
-                    await input('#gen-value',0);
-                    assert((await status()).includes('22.0 / 100') && (await status()) !== rankBefore, 'value edit failed');
-                    await input('#gen-effort',100);
-                    assert((await status()).includes('0.0 / 100'), 'effort edit failed');
+                    assert((await status()).includes('50.0 / 100'), 'effort-only score failed');
+                    await input('#gen-value-weight',50);
+                    assert((await status()) === rankBefore, 'reverse synchronization failed');
+                    await input('#gen-relationship',5);
+                    assert((await status()).includes('81.3 / 100'), 'relationship direction failed');
+                    await input('#gen-complexity',5);
+                    assert((await status()) === rankBefore, 'complexity direction failed');
+                    await input('#gen-velocity',1);
+                    assert((await status()).includes('56.3 / 100'), 'criterion edit failed');
+                    await input('#gen-velocity-weight',5);
+                    assert((await status()).includes('40.6 / 100'), 'category weighting failed');
                     await page.locator('#gen-reset').click();
-                    assert((await status()) === rankBefore, 'sandbox reset failed');
+                    assert((await status()) === rankBefore && await page.locator('#gen-velocity-weight').inputValue() === '1', 'reset failed');
                   }
                   if (width === 1440) {
                     const links = await page.locator('a[href]').evaluateAll(as => [...new Set(as.map(a => a.href))]);
