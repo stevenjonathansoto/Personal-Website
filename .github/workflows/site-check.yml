@@ -75,12 +75,14 @@ jobs:
                     const status = () => page.locator('#gen-status').textContent();
                     const rankBefore = await status();
                     const assert = (ok,why) => { if (!ok) failures.push(route + ': ' + why); };
-                    assert(rankBefore.includes('68.8 / 100'), 'incorrect default score');
+                    assert(rankBefore.includes('68.8 / 100') && rankBefore.includes('Gold'), 'incorrect default score or tier');
+                    assert((await page.locator('#gen-rank li[data-tier]').evaluateAll(els=>[...new Set(els.map(e=>e.dataset.tier))])).length === 4, 'all four illustrative tiers should appear at reset');
+                    assert(await page.locator('#gen-points circle[data-tier="gold"]').count() > 0, 'chart tier color missing');
                     await input('#gen-weight',0);
-                    assert((await status()).includes('87.5 / 100'), 'value-only score failed');
+                    assert((await status()).includes('87.5 / 100') && (await status()).includes('Platinum'), 'value-only score or tier failed');
                     assert(await page.locator('#gen-value-weight').inputValue() === '100', 'weights not synchronized');
                     await input('#gen-weight',100);
-                    assert((await status()).includes('50.0 / 100'), 'effort-only score failed');
+                    assert((await status()).includes('50.0 / 100') && (await status()).includes('Silver'), 'effort-only score or tier failed');
                     await input('#gen-value-weight',50);
                     assert((await status()) === rankBefore, 'reverse synchronization failed');
                     await input('#gen-relationship',5);
