@@ -70,6 +70,11 @@ jobs:
                   }));
                   if (check.heroNarrow || check.overflow || check.headings !== 1 || check.brokenAnchors.length || !check.cssLoaded || check.badImages.length || !check.canonical || !check.description || !check.social) failures.push(route + ': ' + JSON.stringify(check));
                   else console.log('PASS ' + route);
+                  if (["generate-capital.html","axon.html","ai-for-good.html","half-baked.html","puente.html","offerbound.html","cbs-energy-library.html","daily-intake.html"].includes(file)) {
+                    const expected = ['case-title','impact','technology','challenge','role','approach','results'];
+                    const structure = await page.evaluate(ids=>ids.map(id=>{const el=document.getElementById(id);return el?el.getBoundingClientRect().top:null;}),expected);
+                    if (structure.some((v,i)=>v===null||(i>0&&v<=structure[i-1]))) failures.push(route + ': inconsistent case study section order');
+                  }
                   if (file === 'generate-capital.html') {
                     const input = async (id,v) => page.locator(id).evaluate((e,v)=>{e.value=String(v);e.dispatchEvent(new Event('input',{bubbles:true}));},v);
                     const selectedTier = () => page.locator('#gen-rank li.active').getAttribute('data-tier');
