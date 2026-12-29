@@ -73,6 +73,11 @@ jobs:
                   if (["generate-capital.html","axon.html","ai-for-good.html","half-baked.html","puente.html","offerbound.html","cbs-energy-library.html","daily-intake.html"].includes(file)) {
                     if (await page.locator('.case-hero .star-nav, .case-hero .gen-nav, .case-hero .technology-jump').count()) failures.push(route + ': redundant hero section shortcuts');
                     if (file === 'ai-for-good.html') {
+                      if (await page.locator('.initiative-events .event').count() !== 3) failures.push(route + ': expected three AI for Good events');
+                      const eventRows = await page.locator('.initiative-events .event').evaluateAll(items => items.map(el=>({top:el.getBoundingClientRect().top,bottom:el.getBoundingClientRect().bottom})));
+                      if (eventRows.some((r,i)=>i>0&&r.top<eventRows[i-1].bottom-1)) failures.push(route + ': event rows overlap or are not vertically stacked');
+                      if (!(await page.locator('#immigration-title').textContent()).includes('Code for Immigration & Access')) failures.push(route + ': immigration event missing');
+
                       const aligned = await page.evaluate(() => {
                         const bounds = document.querySelector('.initiative-values').getBoundingClientRect();
                         return ['.case-heading','.case-lead','.initiative-intro','#role > p'].every(selector => {

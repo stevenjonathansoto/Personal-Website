@@ -63,6 +63,25 @@
 @media(max-width:760px){.initiative-values{gap:16px}.initiative-values h2{font-size:17px}.initiative-values p,.initiative-detail p,.initiative-intro{font-size:15px}.initiative-page .star-event-section>h2,.initiative-detail>h2{font-size:23px}.initiative-page .event-cover{height:140px}}
 @media(max-width:540px){.initiative-values{grid-template-columns:1fr;gap:16px}.initiative-values>div{display:grid;grid-template-columns:26px minmax(0,1fr);column-gap:12px;align-items:start}.initiative-values svg{grid-row:span 2;margin:2px 0 0}.initiative-values h2{margin-bottom:3px}.initiative-values p{grid-column:2}}
 </style>
+<style>
+/* A growing event series: one readable event per row. */
+.initiative-page .initiative-events{grid-template-columns:minmax(0,1fr);gap:0;margin-top:18px}
+.initiative-page .initiative-events .event{display:grid;grid-template-columns:minmax(0,28%) minmax(0,1fr);align-items:start;gap:28px;padding:20px 0;border-top:1px solid var(--line)}
+.initiative-page .initiative-events .event:last-child{padding-bottom:0}
+.initiative-page .event-cover{width:100%;height:auto;aspect-ratio:4/3;max-width:280px;margin:0}
+.initiative-page .event-cover svg{width:85%;height:85%;max-width:166px;max-height:128px;margin:0}
+.initiative-page .event-content{min-width:0}
+.initiative-page .event-content .event-category{margin:0 0 8px}
+.initiative-page .event-content h3{margin:0 0 9px;font-size:25px}
+.initiative-page .event-content p+p{margin-top:8px}
+.initiative-page .event-partners{margin-top:14px}
+.initiative-page .event-partners .category{margin-bottom:6px}
+.initiative-page .event-partners .event-clubs{color:var(--ink);font-weight:600;font-size:14px;margin:0}
+.initiative-page .event-partners .initiative-partner-logo{padding:2px 0}
+.initiative-page .event-partners img{width:132px!important}
+@media(max-width:760px){.initiative-page .initiative-events .event{gap:18px;padding:18px 0}.initiative-page .event-content h3{font-size:23px}}
+@media(max-width:540px){.initiative-page .initiative-events .event{grid-template-columns:minmax(0,1fr);gap:12px}.initiative-page .event-cover{max-width:none;aspect-ratio:auto;height:125px}.initiative-page .event-cover svg{width:140px;height:100px}}
+</style>
 </head>
 <body id="top" class="case-page initiative-page star-case">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -87,32 +106,12 @@
         </section>
 <section class="initiative-values" id="approach" aria-label="What students gain"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg><h2>Learn by building</h2><p>Hands-on AI development. No coding experience required.</p></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></svg><h2>Solve real problems</h2><p>Technology at the intersection of business and societal impact.</p></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8l10-5Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></svg><h2>Build a portfolio</h2><p>Working prototypes students can take beyond the classroom.</p></div></section>
 <section class="impact-section star-event-section" aria-labelledby="events-title">
-        <h2 id="events-title">Events<span class="heading-dot">.</span></h2>
-        <div class="initiative-events">
-          <article class="event" aria-labelledby="democracy-title">
-            <div class="event-cover" aria-hidden="true"><svg viewBox="0 -10 160 128" fill="none"><rect x="37" y="38" width="90" height="62" rx="2" stroke="currentColor" stroke-width="2"/><path d="M54 52h56M62 3h42v66H62z" stroke="currentColor" stroke-width="2" fill="#fafafa" transform="rotate(-14 83 36)"/><path d="m70 29 9 8 17-20" stroke="#e4492f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M49 54h67" stroke="currentColor" stroke-width="2"/></svg><span>DEMOCRACY · COMPLETED</span></div>
-            <h3 id="democracy-title">Code for Democracy</h3>
-            <p>Students built AI tools to make democratic participation more accessible and informed. Projects included:</p>
-            <ul class="event-tools">
-              <li>A multilingual ballot guide for Chinese-speaking communities</li>
-              <li>A voting record explainer</li>
-              <li>A candidate matcher</li>
-              <li>A campaign finance tracker</li>
-            </ul>
-            
-            <!-- Add approved event photography and prototype screenshots here. -->
-          </article>
-          <article class="event" aria-labelledby="voice-title">
-            <div class="event-cover" aria-hidden="true"><svg viewBox="0 0 160 108" fill="none"><g stroke="currentColor" stroke-linecap="round" stroke-width="5"><path d="M12 49v10M24 42v24M36 29v50M48 15v78M60 38v32M72 24v60M84 8v92M96 32v44M108 20v68M120 40v28M132 29v50M144 46v16"/><path d="M84 8v92" stroke="#e4492f"/></g></svg><span>VOICE AI · FEBRUARY 2027</span></div>
-            <h3 id="voice-title">Code for Every Voice</h3>
-            <p>A full-day hackathon exploring how voice AI can restore a person's voice or help preserve a community's language. Participants will begin with user research and build prototypes.</p>
-            <div style="margin-top:22px;padding-top:16px;border-top:1px solid var(--line)">
-              <p class="category">In partnership with</p>
-              <a href="https://elevenlabs.io/" aria-label="ElevenLabs — event partner" class="initiative-partner-logo"><img src="https://11labs-nonprd-15f22c1d.s3.eu-west-3.amazonaws.com/0b9cd3e1-9fad-4a5b-b3a0-c96b0a1f1d2b/elevenlabs-logo-black.svg" alt="ElevenLabs" style="display:block;width:160px;max-width:100%;height:auto" decoding="async"></a>
-            </div>
-          </article>
-        </div>
-      </section>
+<h2 id="events-title">Events<span class="heading-dot">.</span></h2>
+<div class="initiative-events">
+<article class="event" aria-labelledby="democracy-title"><div class="event-cover" aria-hidden="true"><svg viewBox="0 -10 160 128" fill="none"><rect x="37" y="38" width="90" height="62" rx="2" stroke="currentColor" stroke-width="2"/><path d="M54 52h56M62 3h42v66H62z" stroke="currentColor" stroke-width="2" fill="#fafafa" transform="rotate(-14 83 36)"/><path d="m70 29 9 8 17-20" stroke="#e4492f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M49 54h67" stroke="currentColor" stroke-width="2"/></svg></div><div class="event-content"><p class="category event-category">DEMOCRACY · COMPLETED</p><h3 id="democracy-title">Code for Democracy</h3><p>Students built AI tools to make democratic participation more accessible and informed.</p><p>Projects included a multilingual ballot guide, voting record explainer, candidate matcher, and campaign finance tracker.</p></div></article>
+<article class="event" aria-labelledby="voice-title"><div class="event-cover" aria-hidden="true"><svg viewBox="0 0 160 108" fill="none"><g stroke="currentColor" stroke-linecap="round" stroke-width="5"><path d="M12 49v10M24 42v24M36 29v50M48 15v78M60 38v32M72 24v60M84 8v92M96 32v44M108 20v68M120 40v28M132 29v50M144 46v16"/><path d="M84 8v92" stroke="#e4492f"/></g></svg></div><div class="event-content"><p class="category event-category">VOICE AI · FEBRUARY 2027</p><h3 id="voice-title">Code for Every Voice</h3><p>A full-day hackathon exploring how voice AI can restore a person's voice or help preserve a community's language.</p><div class="event-partners"><p class="category">In partnership with</p><a href="https://elevenlabs.io/" aria-label="ElevenLabs — event partner" class="initiative-partner-logo"><img src="https://11labs-nonprd-15f22c1d.s3.eu-west-3.amazonaws.com/0b9cd3e1-9fad-4a5b-b3a0-c96b0a1f1d2b/elevenlabs-logo-black.svg" alt="ElevenLabs" style="display:block;width:160px;max-width:100%;height:auto" decoding="async"></a></div></div></article>
+<article class="event" aria-labelledby="immigration-title"><div class="event-cover" aria-hidden="true"><svg viewBox="0 0 160 120" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M51 99V20h62v79"/><path d="M51 20 85 33v78L51 99Z" fill="#fafafa"/><circle cx="76" cy="68" r="2" fill="#e4492f" stroke="none"/><path d="M87 99h34" stroke="#e4492f" stroke-width="3"/><path d="M101 38v12M95 44h12M119 21v8M115 25h8" stroke="#e4492f"/></svg></div><div class="event-content"><p class="category event-category">IMMIGRATION &amp; ACCESS · FEBRUARY 2027</p><h3 id="immigration-title">Code for Immigration &amp; Access</h3><p>A full-day hackathon to build AI tools that help immigrant families access essential information, services, and support.</p><div class="event-partners"><p class="category">Co-hosted with</p><p class="event-clubs">Hispanic Business Association, Asian Business Association, and Africa Business Club</p></div></div></article>
+</div></section>
 <section class="initiative-detail" id="role" aria-labelledby="role-title"><h2 id="role-title">Why I founded AI for Good</h2><p>At Columbia Business School, much of the conversation about AI focuses on how it will transform industries and reshape the future of work. I wanted to broaden this conversation and empower students to use AI to solve society's hardest challenges and create sustainable, mission-driven businesses. As Vice President of Education &amp; Events for the AI Club, the largest student club on campus with nearly 1,000 members, I founded AI for Good with this vision. I designed its programming and established external partnerships to help students turn ideas into working prototypes.</p></section>
 <section class="impact-section star-event-section" aria-labelledby="areas-title">
         <h2 id="areas-title">Areas of impact</h2>
