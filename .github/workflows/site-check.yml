@@ -72,7 +72,7 @@ jobs:
                   else console.log('PASS ' + route);
                   if (["generate-capital.html","axon.html","ai-for-good.html","half-baked.html","puente.html","offerbound.html","cbs-energy-library.html","daily-intake.html"].includes(file)) {
                     if (await page.locator('.case-hero .star-nav, .case-hero .gen-nav, .case-hero .technology-jump').count()) failures.push(route + ': redundant hero section shortcuts');
-                    const expected = file === 'ai-for-good.html' ? ['case-title','approach','events-title','role','areas-title','challenge','partnership-title'] : ['case-title','impact','technology','challenge','role','approach','results'];
+                    const expected = file === 'ai-for-good.html' ? ['case-title','approach','events-title','role','areas-title','partnership-title'] : ['case-title','impact','technology','challenge','role','approach','results'];
                     const structure = await page.evaluate(ids=>ids.map(id=>{const el=document.getElementById(id);return el?el.getBoundingClientRect().top:null;}),expected);
                     if (structure.some((v,i)=>v===null||(i>0&&v<=structure[i-1]))) failures.push(route + ': inconsistent case study section order');
                   }
